@@ -1,8 +1,8 @@
-# OSR Notifier — Real-Time Screen Number Watcher
+# OSR Notifier — Zombie-Kill Audio Alerts for 7 Days to Die
 
-A lightweight, **zero-dependency** desktop overlay for Windows that watches a region of your screen, reads any number that appears there using the operating system's built-in OCR engine, and plays an audio alert when that number crosses a threshold or grows by a configurable amount.
+A lightweight, **zero-dependency** desktop overlay for Windows that **tells you, by ear, every time you kill a zombie in *7 Days to Die***. It watches the on-screen score/reward number (the "OSR" value), reads it with the operating system's built-in OCR engine, and plays a beep the moment that number appears or jumps up — so you get instant audio feedback on a kill without taking your eyes off the action.
 
-It was built to track an on-screen counter in *7 Days to Die* (the "OSR" value) without alt-tabbing, but it works for **any number that appears anywhere on screen** — a stock ticker, a download counter, a game score, a live dashboard metric, and so on.
+Because it works purely by reading a number off the screen, the same tool generalizes to **any number that appears anywhere on screen** — a kill counter, a score, a download progress value, a live dashboard metric, and so on.
 
 > **Tech stack:** Windows PowerShell · WinRT (`Windows.Media.Ocr`) · WinForms · GDI+ · a small inline C#/P-Invoke shim. No Python, no Node, no Tesseract, no installs.
 
@@ -29,11 +29,14 @@ It was built to track an on-screen counter in *7 Days to Die* (the "OSR" value) 
 
 ## Why this exists
 
-Some applications and games surface an important number in a corner of the screen with no logging, no API, and no notification. Watching it manually means babysitting the window. The goal here was a tool that:
+In *7 Days to Die*, killing a zombie awards a score/reward value (the "OSR" number) that flashes up in the corner of the screen. During frantic fights it's easy to miss whether a hit actually finished a zombie off — and the game offers no audio cue, no log, and no API to hook into.
 
-- requires **nothing to install** on a fresh Windows machine,
-- never interferes with the app being watched (clicks pass straight through),
-- and is small enough to read and audit in a single file.
+This tool solves that by giving you a **sound on every kill**: it watches the spot where that number appears and beeps the instant it shows up or climbs, so you can confirm kills by ear and keep your focus on the fight. The design goals were that it must:
+
+- give **instant, reliable audio feedback** on a kill,
+- require **nothing to install** on a fresh Windows machine,
+- never interfere with the game (mouse clicks pass straight through the overlay),
+- and be small enough to read and audit in a single file.
 
 The result is a ~360-line PowerShell script that drives Windows' own OCR engine — the same one behind features like "Text Extractor" — directly, with no third-party OCR binaries.
 
@@ -54,9 +57,9 @@ In use:
 
 ## Features
 
-- **Drag-to-position, drag-to-resize** setup phase — no manual pixel-coordinate guessing.
-- **Threshold alert** — beeps when a number `≥ Threshold` (default `400`) appears.
-- **Increase alert** — beeps again each time the number rises by at least `StepUp` (default `400`); gradual climbs accumulate until the step is reached.
+- **Kill alert** — beeps when the reward number `≥ Threshold` (default `400`) appears, i.e. when a zombie goes down.
+- **Streak / combo alert** — beeps again each time the number jumps by at least `StepUp` (default `400`), catching back-to-back kills; gradual climbs accumulate until the step is reached.
+- **Drag-to-position, drag-to-resize** setup phase — line the box up over the reward number with no manual pixel-coordinate guessing.
 - **Click-through overlay** — the box never blocks mouse input to the app underneath.
 - **Excluded from screen capture** — the overlay is invisible to its own screenshots, so it can never read its own text (no feedback loop).
 - **Position memory** — your locked box location/size is saved and restored on the next launch.
