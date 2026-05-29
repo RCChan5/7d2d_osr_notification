@@ -80,8 +80,8 @@ No internet connection is required at runtime.
 ## Installation
 
 ```powershell
-git clone https://github.com/RCChan5/7d2d_osr_notification.git
-cd 7d2d_osr_notification
+git clone https://github.com/RCChan5/7D2D_OSR_Notifier.git
+cd 7D2D_OSR_Notifier
 ```
 
 There is nothing to build or install.
